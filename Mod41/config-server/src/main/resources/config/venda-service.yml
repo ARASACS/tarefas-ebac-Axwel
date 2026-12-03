@@ -1,0 +1,19 @@
+server:
+  port: 8083
+
+spring:
+  data:
+    mongodb:
+      # Pode ser trocado pela variável de ambiente MONGO_URI (ex.: ao rodar no Docker)
+      uri: ${MONGO_URI:mongodb://admin:admin@localhost:27017/?authSource=admin}
+      database: venda
+      auto-index-creation: true
+
+application-version: 1.0
+
+# Endereços dos outros serviços, usados pelos clientes Feign
+application:
+  clienteService:
+    url: ${CLIENTE_SERVICE_URL:http://localhost:8081}
+  produtoService:
+    url: ${PRODUTO_SERVICE_URL:http://localhost:8082}
